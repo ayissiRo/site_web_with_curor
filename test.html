@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - CleanService Pro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .test-list {
+            list-style: none;
+            padding: 0;
+        }
+        .test-list li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .test-list li::before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Tests CleanService Pro</h1>
+    
+    <div class="test-section success">
+        <h2>✅ Site Web Créé avec Succès</h2>
+        <p>Le site web CleanService Pro a été créé avec toutes les fonctionnalités demandées.</p>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 Fonctionnalités Implémentées</h2>
+        <ul class="test-list">
+            <li><strong>3 Services de Nettoyage</strong>
+                <ul>
+                    <li>Nettoyage Ameublement en tissu (canapés, fauteuils, chaises)</li>
+                    <li>Nettoyage Intérieur de véhicules (différents types)</li>
+                    <li>Nettoyage Terrasse extérieure (mobilier de jardin)</li>
+                </ul>
+            </li>
+            <li><strong>Système de Réservation Complet</strong>
+                <ul>
+                    <li>Formulaire en 5 étapes avec validation</li>
+                    <li>Sélection personnalisée des services</li>
+                    <li>Calcul automatique des prix</li>
+                    <li>Calendrier avec restrictions de dates</li>
+                </ul>
+            </li>
+            <li><strong>Système de Paiement</strong>
+                <ul>
+                    <li>Paiement par carte bancaire</li>
+                    <li>Intégration PayPal (simulation)</li>
+                    <li>Validation des champs de paiement</li>
+                    <li>Confirmation de réservation</li>
+                </ul>
+            </li>
+            <li><strong>Design Responsive</strong>
+                <ul>
+                    <li>Compatible mobile, tablette, desktop</li>
+                    <li>Menu hamburger pour mobile</li>
+                    <li>Animations et transitions fluides</li>
+                    <li>Interface moderne et professionnelle</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Technologies Utilisées</h2>
+        <ul class="test-list">
+            <li>HTML5 pour la structure sémantique</li>
+            <li>CSS3 avec variables, Grid et Flexbox</li>
+            <li>JavaScript ES6+ pour les interactions</li>
+            <li>Font Awesome pour les icônes</li>
+            <li>Design responsive natif (sans framework)</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>💰 Exemples de Tarifs</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 15px;">
+            <div>
+                <h4>🛋️ Ameublement</h4>
+                <ul>
+                    <li>Canapé 2 places: 50€</li>
+                    <li>Canapé 3 places: 70€</li>
+                    <li>Fauteuil standard: 30€</li>
+                    <li>+ Services complémentaires</li>
+                </ul>
+            </div>
+            <div>
+                <h4>🚗 Véhicules</h4>
+                <ul>
+                    <li>Citadine: 40€</li>
+                    <li>SUV/4x4: 65€</li>
+                    <li>Utilitaire: 85€</li>
+                    <li>+ Services complémentaires</li>
+                </ul>
+            </div>
+            <div>
+                <h4>🏡 Terrasse</h4>
+                <ul>
+                    <li>Table de jardin: 25€</li>
+                    <li>Salon complet: 60€</li>
+                    <li>Pergola/Tonnelle: 80€</li>
+                    <li>+ Services complémentaires</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Accès au Site</h2>
+        <p>Pour tester le site complet :</p>
+        <ol>
+            <li><a href="index.html">Ouvrir le site principal (index.html)</a></li>
+            <li>Tester la navigation entre les sections</li>
+            <li>Essayer le processus de réservation complet</li>
+            <li>Tester sur différentes tailles d'écran</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>📱 Test Responsive</h2>
+        <p>Pour tester le responsive design :</p>
+        <ul>
+            <li>Redimensionner la fenêtre du navigateur</li>
+            <li>Utiliser les outils de développement (F12) pour simuler différents appareils</li>
+            <li>Tester le menu hamburger sur mobile</li>
+            <li>Vérifier l'adaptation des formulaires</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>💳 Test du Système de Paiement</h2>
+        <p><strong>Note:</strong> Le système de paiement est en mode simulation pour la démonstration.</p>
+        <ul>
+            <li>Utiliser n'importe quel numéro de carte à 16 chiffres</li>
+            <li>Date d'expiration future (format MM/AA)</li>
+            <li>Code CVC à 3 chiffres</li>
+            <li>Le paiement sera simulé avec succès</li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="index.html" style="background: #007bff; color: white; padding: 15px 30px; border-radius: 8px; font-size: 18px;">
+            🌐 Accéder au Site Principal
+        </a>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #666;">
+        <p>CleanService Pro - Site de démonstration créé avec succès ✨</p>
+    </footer>
+</body>
+</html>

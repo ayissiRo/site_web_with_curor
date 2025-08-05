@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanService Pro - Services de Nettoyage Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-sparkles"></i>
+                    <span>CleanService Pro</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#booking">Réservation</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Services de Nettoyage Premium</h1>
+            <p>Ameublement, Véhicules, Terrasses - Réservez en ligne et payez en toute sécurité</p>
+            <a href="#services" class="cta-button">Découvrir nos services</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+            <div class="services-grid">
+                <!-- Service 1: Ameublement -->
+                <div class="service-card" data-service="furniture">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Nettoyage Ameublement</h3>
+                    <p>Nettoyage professionnel de vos canapés, fauteuils et chaises en tissu</p>
+                    <ul class="service-list">
+                        <li>Canapés 2-3 places</li>
+                        <li>Fauteuils</li>
+                        <li>Chaises rembourrées</li>
+                        <li>Coussins et housses</li>
+                    </ul>
+                    <div class="price">À partir de 50€</div>
+                    <button class="book-btn" onclick="openBooking('furniture')">Réserver</button>
+                </div>
+
+                <!-- Service 2: Véhicules -->
+                <div class="service-card" data-service="vehicle">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Nettoyage Véhicule</h3>
+                    <p>Nettoyage complet de l'intérieur de votre véhicule</p>
+                    <ul class="service-list">
+                        <li>Voitures citadines</li>
+                        <li>SUV et 4x4</li>
+                        <li>Utilitaires</li>
+                        <li>Motos et scooters</li>
+                    </ul>
+                    <div class="price">À partir de 40€</div>
+                    <button class="book-btn" onclick="openBooking('vehicle')">Réserver</button>
+                </div>
+
+                <!-- Service 3: Terrasses -->
+                <div class="service-card" data-service="terrace">
+                    <div class="service-icon">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3>Nettoyage Terrasse</h3>
+                    <p>Nettoyage de votre mobilier de jardin et terrasse extérieure</p>
+                    <ul class="service-list">
+                        <li>Tables et chaises</li>
+                        <li>Parasols et coussins</li>
+                        <li>Mobilier en teck/résine</li>
+                        <li>Pergolas et tonnelles</li>
+                    </ul>
+                    <div class="price">À partir de 35€</div>
+                    <button class="book-btn" onclick="openBooking('terrace')">Réserver</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2>Réservation</h2>
+            <div class="booking-container">
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-step active" id="step1">
+                        <h3>1. Choisissez votre service</h3>
+                        <div class="service-selection">
+                            <label class="service-option">
+                                <input type="radio" name="service" value="furniture">
+                                <div class="option-content">
+                                    <i class="fas fa-couch"></i>
+                                    <span>Ameublement</span>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="vehicle">
+                                <div class="option-content">
+                                    <i class="fas fa-car"></i>
+                                    <span>Véhicule</span>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="terrace">
+                                <div class="option-content">
+                                    <i class="fas fa-umbrella-beach"></i>
+                                    <span>Terrasse</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step2">
+                        <h3>2. Détails du service</h3>
+                        <div id="serviceDetails"></div>
+                    </div>
+
+                    <div class="form-step" id="step3">
+                        <h3>3. Date et heure</h3>
+                        <div class="datetime-selection">
+                            <div class="form-group">
+                                <label for="bookingDate">Date souhaitée</label>
+                                <input type="date" id="bookingDate" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingTime">Heure</label>
+                                <select id="bookingTime" name="time" required>
+                                    <option value="">Sélectionnez une heure</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step4">
+                        <h3>4. Informations personnelles</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">Prénom</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Nom</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">Adresse</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step5">
+                        <h3>5. Récapitulatif et paiement</h3>
+                        <div class="booking-summary">
+                            <div id="summaryContent"></div>
+                            <div class="total-price">
+                                <strong>Total: <span id="totalPrice">0€</span></strong>
+                            </div>
+                        </div>
+                        <div class="payment-section">
+                            <h4>Mode de paiement</h4>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="option-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Carte bancaire</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="paypal">
+                                    <div class="option-content">
+                                        <i class="fab fa-paypal"></i>
+                                        <span>PayPal</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" id="prevBtn" class="nav-btn prev" onclick="changeStep(-1)">Précédent</button>
+                        <button type="button" id="nextBtn" class="nav-btn next" onclick="changeStep(1)">Suivant</button>
+                        <button type="submit" id="submitBtn" class="nav-btn submit" style="display: none;">Payer et Réserver</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p>01 23 45 67 89</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>contact@cleanservicepro.fr</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Horaires</h4>
+                        <p>Lun-Sam: 8h-18h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CleanService Pro. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Payment -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Paiement sécurisé</h3>
+            <div id="paymentForm"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
